@@ -20,8 +20,10 @@ public class PaymentController {
     private final PaymentProcessingService paymentProcessingService;
 
     @PostMapping
-    public ResponseEntity<ApiResponse<PaymentResponse>> charge(@Valid @RequestBody PaymentRequest request) {
-        PaymentResponse response = paymentProcessingService.process(request);
+    public ResponseEntity<ApiResponse<PaymentResponse>> charge(
+            @Valid @RequestBody PaymentRequest request,
+            @RequestHeader("Idempotency-Key") String idempotencyKey) {
+        PaymentResponse response = paymentProcessingService.process(request, idempotencyKey);
         return ResponseEntity.status(HttpStatus.OK).body(ApiResponse.success(response));
     }
 
