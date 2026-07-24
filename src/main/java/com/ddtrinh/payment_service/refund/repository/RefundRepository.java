@@ -10,4 +10,6 @@ public interface RefundRepository extends JpaRepository<Refund, UUID> {
     boolean existsByPaymentId(UUID paymentId);
 
     Optional<Refund> findByIdempotencyKey(String idempotencyKey);
+
+    Optional<Refund> findByPaymentId(UUID paymentId);
 }

@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -71,6 +72,10 @@ public class RefundService {
                     "Idempotency key " + idempotencyKey + " was already used with a different paymentId");
         }
         return toResponse(existing);
+    }
+
+    public Optional<RefundResponse> findByPaymentId(UUID paymentId) {
+        return refundRepository.findByPaymentId(paymentId).map(this::toResponse);
     }
 
     private RefundResponse toResponse(Refund refund) {
