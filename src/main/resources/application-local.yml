@@ -38,6 +38,9 @@ springdoc:
   api-docs:
     path: /v3/api-docs
 
+internal:
+  api-key: "2f2da27d85282ae9b2e3f12035fbbddfe32b6dafadb12eb19c455a1e21b2aa4e"
+
 logging:
   level:
     org.hibernate.SQL: debug
